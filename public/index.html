@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>School Voting</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 2rem;
+      background: linear-gradient(135deg, #e3f2fd, #f1f8e9);
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+      color: #1976d2;
+      margin-bottom: 1rem;
+    }
+    .logo {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .logo img {
+      height: 80px;
+    }
+    .hidden { display: none; }
+    .category {
+      margin: 20px 0;
+      padding: 20px;
+      background: #ffffff;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    }
+    .category h3 {
+      color: #1976d2;
+      border-bottom: 2px solid #1976d2;
+      padding-bottom: 5px;
+      margin-top: 0;
+      font-size: 1.2rem;
+    }
+    .candidate {
+      display: inline-block;
+      margin: 10px;
+      text-align: center;
+      border: 1px solid #ccc;
+      padding: 12px;
+      border-radius: 12px;
+      background: #fafafa;
+      width: 140px;
+      transition: all 0.25s ease;
+    }
+    .candidate:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      background: #fefefe;
+    }
+    .candidate img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #1976d2;
+      margin-bottom: 5px;
+    }
+    .candidate input {
+      margin-top: 5px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #1976d2;
+      color: #fff;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.2s;
+    }
+    button:hover {
+      background: #1565c0;
+      transform: translateY(-2px);
+    }
+    .admin {
+      margin-top: 30px;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    }
+    .result-card {
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      padding: 10px;
+      margin: 10px;
+      width: 150px;
+      text-align: center;
+      background: #fafafa;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+      transition: transform 0.25s ease;
+    }
+    .result-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    }
+    .winner {
+      background: #d4edda !important;
+      border-color: #28a745 !important;
+    }
+    .result-card img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #1976d2;
+    }
+    .result-card strong {
+      display: block;
+      margin-top: 5px;
+      font-size: 15px;
+    }
+    .result-card .votes {
+      color: #555;
+      font-size: 14px;
+      margin-top: 3px;
+    }
+    .result-card .winner-label {
+      color: #28a745;
+      font-weight: bold;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <!-- School Logo -->
+  <div class="logo">
+  <img src="images/logo.jpg" alt="School Logo">
+</div>
+
+  <h1>Welcome to Soeltapsa Primary School Voting</h1>
+
+  <div id="idSection">
+    <label>Please Enter your Voter ID:</label><br>
+    <input type="text" id="voterId" placeholder="Your ID" style="padding:8px;border-radius:6px;border:1px solid #ccc;margin-top:5px;">
+    <button onclick="checkId()">Start Voting</button>
+  </div>
+
+  <form id="voteForm" class="hidden" onsubmit="submitVote(event)">
+    <!-- Girls School Captain -->
+    <div class="category">
+      <h3>Girls School Captain</h3>
+      <label class="candidate">
+        <img src="images/sonamwangmo.jpg"><br>
+        <input required type="radio" name="Girls School Captain" value="Sonam Wangmo"> Sonam Wangmo
+      </label>
+      <label class="candidate">
+        <img src="images/keazangchoden.jpg"><br>
+        <input required type="radio" name="Girls School Captain" value="Keazang Choden"> Keazang Choden
+      </label>
+    </div>
+    <!-- Boys School Captain -->
+    <div class="category">
+      <h3>Boys School Captain</h3>
+      <label class="candidate">
+        <img src="images/novinsharma.jpg"><br>
+        <input required type="radio" name="Boys School Captain" value="Novin Sharma"> Novin Sharma
+      </label>
+      <label class="candidate">
+        <img src="images/amithsharma.jpg"><br>
+        <input required type="radio" name="Boys School Captain" value="Amith Sharma"> Amith Sharma
+      </label>
+      <label class="candidate">
+        <img src="images/tshewangrinzin.jpg"><br>
+        <input required type="radio" name="Boys School Captain" value="Tshewang Rinzin"> Tshewang Rinzin
+      </label>
+    </div>
+    <!-- Boys House Captain -->
+    <div class="category">
+      <h3>Boys House Captain</h3>
+      <label class="candidate">
+        <img src="images/jambayoeselchoki.jpg"><br>
+        <input required type="radio" name="Boys House Captain" value="Jamba Yoesel Choki"> Jamba Yoesel Choki
+      </label>
+      <label class="candidate">
+        <img src="images/ashishrai.jpg"><br>
+        <input required type="radio" name="Boys House Captain" value="Ashish Rai"> Ashish Rai
+      </label>
+      <label class="candidate">
+        <img src="images/rekeshgurung.jpg"><br>
+        <input required type="radio" name="Boys House Captain" value="Rekesh Gurung"> Rekesh Gurung
+      </label>
+      <label class="candidate">
+        <img src="images/milangurung.jpg"><br>
+        <input required type="radio" name="Boys House Captain" value="Milan Gurung"> Milan Gurung
+      </label>
+      <label class="candidate">
+        <img src="images/tshewangdorji.jpg"><br>
+        <input required type="radio" name="Boys House Captain" value="Tshewang Dorji"> Tshewang Dorji
+      </label>
+      <label class="candidate">
+        <img src="images/kishengurung.jpg"><br>
+        <input required type="radio" name="Boys House Captain" value="Kishen Gurung"> Kishen Gurung
+      </label>
+    </div>
+    <!-- Literary Coordinator -->
+    <div class="category">
+      <h3>Literary Coordinator</h3>
+      <label class="candidate">
+        <img src="images/rahulrai.jpg"><br>
+        <input required type="radio" name="Literary Coordinator" value="Rahul Rai"> Rahul Rai
+      </label>
+      <label class="candidate">
+        <img src="images/wangyel.jpg"><br>
+        <input required type="radio" name="Literary Coordinator" value="Wangyel"> Wangyel
+      </label>
+      <label class="candidate">
+        <img src="images/tshiltrimpelzang.jpg"><br>
+        <input required type="radio" name="Literary Coordinator" value="Tshiltrim Pelzang"> Tshiltrim Pelzang
+      </label>
+    </div>
+    <!-- Sport Coordinator -->
+    <div class="category">
+      <h3>Sport Coordinator</h3>
+      <label class="candidate">
+        <img src="images/sonamkuenley.jpg"><br>
+        <input required type="radio" name="Sport Coordinator" value="Sonam Kuenley"> Sonam Kuenley
+      </label>
+      <label class="candidate">
+        <img src="images/rehangurung.jpg"><br>
+        <input required type="radio" name="Sport Coordinator" value="Rehan Gurung"> Rehan Gurung
+      </label>
+    </div>
+    <!-- Health Coordinator -->
+    <div class="category">
+      <h3>Health Coordinator</h3>
+      <label class="candidate">
+        <img src="images/tandainchokiwangmo.jpg"><br>
+        <input required type="radio" name="Health Coordinator" value="Tandain Choki Wangmo"> Tandain Choki Wangmo
+      </label>
+      <label class="candidate">
+        <img src="images/kumarisharma.jpg"><br>
+        <input required type="radio" name="Health Coordinator" value="Kumari Sharma"> Kumari Sharma
+      </label>
+      <label class="candidate">
+        <img src="images/anushkasharma.jpg"><br>
+        <input required type="radio" name="Health Coordinator" value="Anuskha Sharma"> Anuskha Sharma
+      </label>
+    </div>
+
+    <button type="submit">Submit Vote</button>
+  </form>
+
+  <div class="admin">
+    <h3>Admin Area</h3>
+    <input type="password" id="adminPassword" placeholder="Admin password" style="padding:8px;border-radius:6px;border:1px solid #ccc;">
+    <button onclick="viewResults()">View Results</button>
+    <button onclick="resetVotes()">Reset All Votes</button>
+    <div id="resultsOutput" style="margin-top:20px;"></div>
+  </div>
+
+  <script>
+    let voterId = '';
+    async function checkId() {
+      voterId = document.getElementById('voterId').value.trim();
+      if (!voterId) return alert('Please enter your ID');
+      const res = await fetch('/check-id', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ voterId })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        document.getElementById('idSection').style.display = 'none';
+        document.getElementById('voteForm').classList.remove('hidden');
+      } else {
+        alert(data.message);
+      }
+    }
+    async function submitVote(e) {
+      e.preventDefault();
+      const votes = {};
+      document.querySelectorAll('input[type=radio]:checked').forEach(radio => {
+        votes[radio.name] = radio.value;
+      });
+      const res = await fetch('/vote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ voterId, votes })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        alert('Thank you for voting!');
+        window.location.reload();
+      } else {
+        alert(data.message);
+      }
+    }
+    async function viewResults() {
+      const password = document.getElementById('adminPassword').value;
+      const res = await fetch('/results-json', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        alert(data.message);
+        return;
+      }
+      let html = '';
+      for (const category in data) {
+        const candidates = data[category];
+        const maxVotes = Math.max(...Object.values(candidates));
+        const categoryTotal = Object.values(candidates).reduce((a,b)=>a+b,0);
+        html += `<h3 style="color:#1976d2">${category}</h3><div style="display:flex;flex-wrap:wrap;justify-content:center;">`;
+        for (const name in candidates) {
+          const votes = candidates[name];
+          const percentage = categoryTotal>0 ? ((votes/categoryTotal)*100).toFixed(1) : 0;
+          const fileName = name.toLowerCase().replace(/\s+/g,'') + '.jpg';
+          const isWinner = votes === maxVotes;
+          html += `
+            <div class="result-card ${isWinner?'winner':''}">
+              <img src="images/${fileName}">
+              <strong>${name}</strong>
+              <div class="votes">${votes} votes (${percentage}%)</div>
+              ${isWinner?'<div class="winner-label">WINNER</div>':''}
+            </div>
+          `;
+        }
+        html += '</div>';
+      }
+      document.getElementById('resultsOutput').innerHTML = html;
+    }
+    async function resetVotes() {
+      if(!confirm('Are you sure you want to reset all votes?')) return;
+      const password = document.getElementById('adminPassword').value;
+      const res = await fetch('/reset', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        alert(data.message);
+        voterId = '';
+        window.location.reload();
+      } else {
+        alert(data.message);
+      }
+    }
+  </script>
+</body>
+</html>
